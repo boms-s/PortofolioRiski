@@ -7,18 +7,19 @@ import { Reveal, SectionBadge } from "../ui/MotionPrimitives";
 const highlights = [
   {
     title: "Frontend Development",
-    description: "Membangun antarmuka web yang responsif dan modern.",
+    description: "Building responsive and modern web interfaces.",
     icon: Code2,
   },
   {
     title: "Responsive Design",
     description:
-      "Membuat website yang nyaman digunakan di berbagai ukuran layar.",
+      "Crafting websites that feel seamless across every screen size.",
     icon: MonitorSmartphone,
   },
   {
     title: "UI/UX",
-    description: "Memperhatikan struktur, tampilan, dan pengalaman pengguna.",
+    description:
+      "Focusing on layout structure, visual polish, and user experience.",
     icon: Layers,
   },
 ];
@@ -56,8 +57,8 @@ export default function About() {
               <div className="relative overflow-hidden rounded-[1.75rem] border border-[#DCE6F9] bg-[#EEF4FF] shadow-[0_20px_48px_-20px_rgba(20,43,89,0.22)] dark:border-[#243B6B] dark:bg-[#101F3F] dark:shadow-[0_20px_48px_-20px_rgba(0,0,0,0.7)]">
                 <div className="relative aspect-[4/4.6] w-full">
                   <Image
-                    src="/images/profile.jpg"
-                    alt="Foto profil Muhamad Riski Purwanto"
+                    src="/images/profile-formal.jpg"
+                    alt="Profile photo of Muhamad Riski Purwanto"
                     fill
                     sizes="(max-width: 1024px) 340px, 32vw"
                     className="object-cover object-[50%_18%]"
@@ -87,24 +88,24 @@ export default function About() {
             <SectionBadge>About Me</SectionBadge>
 
             <h2 className="mt-5 text-3xl font-extrabold leading-[1.18] tracking-tight text-[#17233F] dark:text-[#F1F5FF] sm:text-[2.1rem]">
-              Saya adalah mahasiswa yang tertarik membangun{" "}
+              I&apos;m a student passionate about building{" "}
               <span className="text-[#285BC7] dark:text-[#6CA2FF]">
-                pengalaman web yang modern.
+                modern web experiences.
               </span>
             </h2>
 
             <p className="mt-5 text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF]">
-              Saya adalah mahasiswa yang memiliki ketertarikan di bidang
-              Frontend Development dan pengembangan website modern. Saya
-              menikmati proses mengubah ide dan desain menjadi tampilan web yang
-              responsif, interaktif, dan mudah digunakan.
+              I&apos;m an undergraduate student with a strong interest in
+              Frontend Development and modern web engineering. I enjoy turning
+              ideas and designs into responsive, interactive, and intuitive web
+              interfaces.
             </p>
 
             <p className="mt-4 text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF]">
-              Saya terus mengembangkan kemampuan melalui berbagai project
-              menggunakan HTML, CSS, JavaScript, React, dan Next.js. Selain
-              pengembangan frontend, saya juga memiliki pengalaman menggunakan
-              Figma untuk merancang dan mengembangkan antarmuka pengguna.
+              I continually grow my skills through hands-on projects using HTML,
+              CSS, JavaScript, React, and Next.js. Beyond frontend coding, I
+              also have experience using Figma to design and prototype user
+              interfaces.
             </p>
           </Reveal>
 

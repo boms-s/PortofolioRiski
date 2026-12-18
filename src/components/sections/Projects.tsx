@@ -31,7 +31,7 @@ const projects: Project[] = [
   {
     name: "Kantin Pintar",
     description:
-      "Website pemesanan makanan yang dirancang untuk mempermudah pengguna melihat menu dan melakukan pemesanan.",
+      "A food ordering website designed to make browsing menus and placing orders effortless.",
     technologies: ["Next.js", "MySQL", "Tailwind CSS"],
     cover: "/projects/kantin-pintar/cover.jpg",
     gallery: [
@@ -45,22 +45,22 @@ const projects: Project[] = [
   {
     name: "SIM Karyawan",
     description:
-      "Aplikasi manajemen data karyawan yang dibuat untuk mengelola informasi karyawan secara terstruktur.",
+      "An employee management application built to organize and maintain workforce records cleanly.",
     technologies: ["Java", "Spring Boot", "MySQL"],
     cover: "/projects/sim-karyawan/coverkar.jpg",
     gallery: [
       { label: "Login", src: "/projects/sim-karyawan/coverkar.jpg" },
-      { label: "Data Karyawan", src: "/projects/sim-karyawan/datakar.jpg" },
-      { label: "Tambah Karyawan", src: "/projects/sim-karyawan/tambahkar.jpg" },
-      { label: "Detail Karyawan", src: "/projects/sim-karyawan/detailkar.jpg" },
-      { label: "Edit Karyawan", src: "/projects/sim-karyawan/editkar.jpg" },
+      { label: "Employee Data", src: "/projects/sim-karyawan/datakar.jpg" },
+      { label: "Add Employee", src: "/projects/sim-karyawan/tambahkar.jpg" },
+      { label: "Employee Details", src: "/projects/sim-karyawan/detailkar.jpg" },
+      { label: "Edit Employee", src: "/projects/sim-karyawan/editkar.jpg" },
     ],
     githubUrl: "https://github.com/boms-s",
   },
   {
     name: "AI ChatBot",
     description:
-      "Aplikasi chatbot berbasis AI yang dibangun menggunakan Python, Streamlit, dan Google Gemini API untuk memberikan percakapan real-time dengan antarmuka yang responsif dan mudah digunakan.",
+      "An AI-powered chatbot built with Python, Streamlit, and the Google Gemini API, delivering real-time conversations through a responsive and intuitive interface.",
     technologies: ["Python", "Streamlit", "Google Gemini API", "Generative AI"],
     cover: "/projects/ai.chatbotmahasiswa/chatbot.jpg",
     gallery: [
@@ -140,15 +140,14 @@ export default function Projects() {
         <Reveal className="max-w-3xl">
           <SectionBadge>Projects</SectionBadge>
           <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#17233F] dark:text-[#F1F5FF] sm:text-4xl">
-            Project utama yang mewakili{" "}
+            Key projects that represent{" "}
             <span className="text-[#285BC7] dark:text-[#6CA2FF]">
-              fokus pengembangan saya.
+              my development focus.
             </span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF] sm:text-lg">
-            Saat ini saya menampilkan tiga project utama yang mencerminkan
-            pengalaman saya dalam membangun solusi web yang fungsional dan mudah
-            digunakan.
+            Here are three featured projects that reflect my experience building
+            functional, user-friendly web solutions.
           </p>
         </Reveal>
 
@@ -399,8 +398,8 @@ export default function Projects() {
                       {activeProject.gallery[activeScreenshotIndex].label}
                     </p>
                     <p className="mt-1 text-sm text-[#64718A] dark:text-[#9FB0CF]">
-                      Lihat detail tampilan {activeProject.name.toLowerCase()}{" "}
-                      di layar utama.
+                      Explore the {activeProject.name} interface in the main
+                      preview.
                     </p>
                   </div>
                 </div>
@@ -419,7 +418,7 @@ export default function Projects() {
                             key={item.label}
                             type="button"
                             onClick={() => setActiveScreenshotIndex(itemIndex)}
-                            aria-label={`Tampilkan ${item.label} screenshot`}
+                            aria-label={`Show ${item.label} screenshot`}
                             className={`overflow-hidden rounded-xl border p-1.5 text-left transition focus:outline-none focus:ring-2 focus:ring-[#285BC7] ${
                               isActive
                                 ? "border-[#285BC7] bg-[#EEF4FF] shadow-xs dark:border-[#5B92FF] dark:bg-[#1A3263]"

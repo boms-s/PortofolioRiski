@@ -85,7 +85,7 @@ export default function Hero() {
         <div className="lg:col-span-6">
           <motion.div {...fadeUp(0)}>
             <SectionBadge className="uppercase tracking-[0.14em]">
-              HAI, SELAMAT DATANG DI PORTOFOLIO SAYA
+              HI, WELCOME TO MY PORTFOLIO
             </SectionBadge>
           </motion.div>
 
@@ -123,9 +123,9 @@ export default function Hero() {
             {...fadeUp(0.2)}
             className="mt-4 max-w-xl text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF] sm:text-lg"
           >
-            Saya tertarik membangun website yang modern, responsif, dan mudah
-            digunakan. Saya terus mengembangkan kemampuan frontend melalui
-            berbagai project menggunakan teknologi web modern.
+            I&apos;m passionate about building modern, responsive, and
+            user-friendly websites. I continuously sharpen my frontend skills
+            through hands-on projects using modern web technologies.
           </motion.p>
 
           <motion.div
@@ -136,7 +136,7 @@ export default function Hero() {
               href="#projects"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#142B59] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(20,43,89,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#285BC7] focus:outline-none focus:ring-2 focus:ring-[#285BC7]/40 focus:ring-offset-2 dark:bg-[#285BC7] dark:shadow-[0_12px_28px_-10px_rgba(40,91,199,0.65)] dark:hover:bg-[#386EE0] dark:focus:ring-offset-[#081124]"
             >
-              <span>Lihat Project</span>
+              <span>View Projects</span>
               <ArrowRight
                 size={16}
                 className="transition-transform duration-200 group-hover:translate-x-0.5"

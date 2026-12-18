@@ -92,8 +92,8 @@ export default function Contact() {
             </p>
 
             <p className="mt-4 max-w-lg text-base leading-relaxed text-[#CBD8F0]">
-              Punya pertanyaan, peluang magang, atau ingin terhubung? Jangan
-              ragu untuk menghubungi saya.
+              Have a question, an internship opportunity, or just want to
+              connect? Feel free to reach out.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">

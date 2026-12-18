@@ -933,7 +933,6 @@ export default function InteractiveNetworkGlobe() {
           className="text-[#285BC7] dark:text-[#6CA2FF]"
           aria-hidden="true"
         />
-        <span>Drag to rotate 3D globe</span>
       </div>
     </div>
   );

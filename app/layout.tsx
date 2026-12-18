@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Muhamad Riski Purwanto — Frontend Developer Portfolio",
   description:
-    "Personal portfolio website for Muhamad Riski Purwanto, Frontend Developer & Informatics Engineering Student.",
+    "Personal portfolio website of Muhamad Riski Purwanto, a Frontend Developer and Informatics Engineering student.",
 };
 
 const themeInitScript = `
@@ -37,7 +37,7 @@ const themeInitScript = `
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="id"
+      lang="en"
       suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
     >

@@ -16,25 +16,25 @@ type ExperienceItem = {
 
 const experiences: ExperienceItem[] = [
   {
-    badge: "Organisasi Mahasiswa",
-    position: "Divisi Pengawasan",
+    badge: "Student Organization",
+    position: "Oversight Division",
     organization:
-      "Dewan Perwakilan Mahasiswa Fakultas Ilmu Komputer (DPM Fasilkom)",
-    period: "2025 – Sekarang",
+      "Student Representative Council, Faculty of Computer Science (DPM Fasilkom)",
+    period: "2025 – Present",
     description:
-      "Bertanggung jawab melakukan pengawasan terhadap pelaksanaan program kerja organisasi serta memastikan kegiatan berjalan sesuai aturan yang berlaku. Berkolaborasi dengan berbagai divisi untuk mendukung transparansi, evaluasi, dan tata kelola organisasi yang baik.",
+      "Responsible for overseeing the execution of organizational work programs and ensuring activities follow established guidelines. Collaborated across divisions to support transparency, evaluation, and sound organizational governance.",
     image: "/assets/experience/dpm.jpg",
-    imageAlt: "Dewan Perwakilan Mahasiswa Fakultas Ilmu Komputer",
+    imageAlt: "DPM Fasilkom logo",
   },
   {
-    badge: "Organisasi Mahasiswa",
-    position: "Divisi Pengembangan Sumber Daya Manusia (PSDM)",
-    organization: "Himpunan Mahasiswa Teknik Informatika (HiMTI)",
+    badge: "Student Organization",
+    position: "Human Resource Development Division (PSDM)",
+    organization: "Informatics Engineering Student Association (HiMTI)",
     period: "2024 – 2025",
     description:
-      "Berperan dalam pengembangan anggota organisasi melalui proses rekrutmen, pelatihan, dan evaluasi. Berkolaborasi dengan pengurus lain dalam menyelenggarakan program kerja serta membangun komunikasi dan kerja sama tim yang baik.",
+      "Contributed to member growth through recruitment, training, and performance evaluation. Collaborated with fellow board members to deliver work programs while fostering strong communication and teamwork.",
     image: "/assets/experience/himti.jpg",
-    imageAlt: "Himpunan Mahasiswa Teknik Informatika",
+    imageAlt: "HiMTI logo",
   },
 ];
 
@@ -62,8 +62,8 @@ export default function Experience() {
               </span>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF]">
-              Perjalanan keterlibatan organisasi dan kolaborasi tim selama masa
-              perkuliahan di lingkungan Fakultas Ilmu Komputer.
+              My involvement in student organizations and team collaboration
+              throughout my studies at the Faculty of Computer Science.
             </p>
           </Reveal>
 

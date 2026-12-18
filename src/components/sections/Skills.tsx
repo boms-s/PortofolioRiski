@@ -65,9 +65,9 @@ export default function Skills() {
               Skills
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF]">
-              Berikut adalah teknologi, perangkat, dan framework yang saya
-              gunakan untuk membangun aplikasi web modern serta terus
-              meningkatkan keterampilan pengembangan frontend saya.
+              Here are the technologies, tools, and frameworks I use to build
+              modern web applications and continuously advance my frontend
+              development skills.
             </p>
 
             <div

@@ -11,7 +11,7 @@ const educationMeta = [
   },
   {
     icon: Calendar,
-    label: "2023 – Sekarang",
+    label: "2023 – Present",
   },
 ];
 
@@ -33,8 +33,8 @@ export default function Education() {
               </span>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF]">
-              Latar belakang pendidikan akademik yang membentuk dasar saya dalam
-              rekayasa perangkat lunak dan pengembangan web modern.
+              The academic foundation shaping my skills in software engineering
+              and modern web development.
             </p>
           </Reveal>
 
@@ -61,7 +61,7 @@ export default function Education() {
 
                   <div>
                     <h3 className="text-xl font-bold text-[#142B59] dark:text-[#F1F5FF] sm:text-2xl">
-                      S1 Teknik Informatika
+                      Bachelor&apos;s Degree in Informatics Engineering
                     </h3>
                     <p className="mt-1 text-base font-medium text-[#285BC7] dark:text-[#7AA8FF]">
                       Universitas Mercu Buana
@@ -74,7 +74,7 @@ export default function Education() {
                     size={14}
                     className="text-[#285BC7] dark:text-[#6CA2FF]"
                   />
-                  Universitas
+                  University
                 </span>
               </div>
 
@@ -94,12 +94,11 @@ export default function Education() {
               </div>
 
               <p className="mt-6 text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF]">
-                Saat ini sedang menempuh pendidikan S1 Teknik Informatika di
-                Universitas Mercu Buana dengan fokus pada pengembangan web,
-                rekayasa perangkat lunak, basis data, dan UI/UX. Aktif
-                mengembangkan kemampuan melalui proyek akademik maupun proyek
-                pribadi untuk menciptakan aplikasi web yang responsif dan mudah
-                digunakan.
+                Currently pursuing a Bachelor&apos;s Degree in Informatics
+                Engineering at Universitas Mercu Buana with a focus on web
+                development, software engineering, databases, and UI/UX. Actively
+                sharpening my skills through academic and personal projects to
+                build responsive, user-friendly web applications.
               </p>
             </article>
           </Reveal>
