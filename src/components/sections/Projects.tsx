@@ -1,7 +1,17 @@
-  "use client";
+"use client";
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Images,
+  X,
+} from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Reveal, SectionBadge } from "../ui/MotionPrimitives";
+import { GitHubIcon } from "../ui/TechIcons";
 
 type GalleryItem = {
   label: string;
@@ -14,6 +24,7 @@ type Project = {
   technologies: string[];
   cover: string;
   gallery: GalleryItem[];
+  githubUrl: string;
 };
 
 const projects: Project[] = [
@@ -29,6 +40,7 @@ const projects: Project[] = [
       { label: "Menu", src: "/projects/kantin-pintar/menu.jpg" },
       { label: "Checkout", src: "/projects/kantin-pintar/checkout.jpg" },
     ],
+    githubUrl: "https://github.com/boms-s",
   },
   {
     name: "SIM Karyawan",
@@ -43,6 +55,7 @@ const projects: Project[] = [
       { label: "Detail Karyawan", src: "/projects/sim-karyawan/detailkar.jpg" },
       { label: "Edit Karyawan", src: "/projects/sim-karyawan/editkar.jpg" },
     ],
+    githubUrl: "https://github.com/boms-s",
   },
   {
     name: "AI ChatBot",
@@ -51,14 +64,21 @@ const projects: Project[] = [
     technologies: ["Python", "Streamlit", "Google Gemini API", "Generative AI"],
     cover: "/projects/ai.chatbotmahasiswa/chatbot.jpg",
     gallery: [
-      { label: "Chatbot Interface", src: "/projects/ai.chatbotmahasiswa/chatbot.jpg" },
+      {
+        label: "Chatbot Interface",
+        src: "/projects/ai.chatbotmahasiswa/chatbot.jpg",
+      },
     ],
+    githubUrl: "https://github.com/boms-s",
   },
 ];
 
 export default function Projects() {
-  const [activeProjectIndex, setActiveProjectIndex] = useState<number | null>(null);
+  const [activeProjectIndex, setActiveProjectIndex] = useState<number | null>(
+    null
+  );
   const [activeScreenshotIndex, setActiveScreenshotIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   const activeProject =
     activeProjectIndex !== null ? projects[activeProjectIndex] : null;
@@ -66,9 +86,17 @@ export default function Projects() {
   useEffect(() => {
     if (activeProjectIndex === null) return;
 
+    const currentGalleryLength = projects[activeProjectIndex].gallery.length;
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setActiveProjectIndex(null);
+      } else if (event.key === "ArrowRight" && currentGalleryLength > 1) {
+        setActiveScreenshotIndex((prev) => (prev + 1) % currentGalleryLength);
+      } else if (event.key === "ArrowLeft" && currentGalleryLength > 1) {
+        setActiveScreenshotIndex(
+          (prev) => (prev - 1 + currentGalleryLength) % currentGalleryLength
+        );
       }
     };
 
@@ -85,172 +113,364 @@ export default function Projects() {
     setActiveProjectIndex(null);
   };
 
+  const showPrevScreenshot = () => {
+    if (!activeProject) return;
+    setActiveScreenshotIndex(
+      (prev) =>
+        (prev - 1 + activeProject.gallery.length) % activeProject.gallery.length
+    );
+  };
+
+  const showNextScreenshot = () => {
+    if (!activeProject) return;
+    setActiveScreenshotIndex(
+      (prev) => (prev + 1) % activeProject.gallery.length
+    );
+  };
+
+  const featuredProject = projects[0];
+  const secondaryProjects = projects.slice(1);
+
   return (
-    <section id="projects" className="bg-zinc-950 px-4 py-24 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-[1400px]">
-        <div className="max-w-3xl">
-          <p className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-sky-400">
-            Projects
-          </p>
-          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Project utama yang mewakili fokus pengembangan saya.
+    <section
+      id="projects"
+      className="relative overflow-hidden bg-[#F8FAFF] px-4 py-20 transition-colors duration-200 dark:bg-[#081124] sm:px-6 lg:px-8 lg:py-28"
+    >
+      <div className="mx-auto max-w-7xl">
+        <Reveal className="max-w-3xl">
+          <SectionBadge>Projects</SectionBadge>
+          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#17233F] dark:text-[#F1F5FF] sm:text-4xl">
+            Project utama yang mewakili{" "}
+            <span className="text-[#285BC7] dark:text-[#6CA2FF]">
+              fokus pengembangan saya.
+            </span>
           </h2>
-          <p className="mt-6 text-lg leading-8 text-zinc-400">
-            Saat ini saya menampilkan tiga project utama yang mencerminkan pengalaman saya dalam membangun solusi web yang fungsional dan mudah digunakan.
+          <p className="mt-4 text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF] sm:text-lg">
+            Saat ini saya menampilkan tiga project utama yang mencerminkan
+            pengalaman saya dalam membangun solusi web yang fungsional dan mudah
+            digunakan.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          {projects.map((project, index) => (
-            <article
-              key={project.name}
-              className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/70 shadow-sm shadow-black/20"
-            >
-              <div className="relative h-64 overflow-hidden bg-zinc-950/80">
-                <Image
-                  src={project.cover}
-                  alt={`${project.name} cover`}
-                  fill
-                  className="object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/50 to-transparent px-5 py-4">
-                  <h3 className="text-lg font-semibold text-white">{project.name}</h3>
-                  <p className="mt-1 text-sm text-zinc-300">{project.description}</p>
+        {/* Varied Bento Grid: Featured wide horizontal card + 2 vertical cards */}
+        <div className="mt-12 grid gap-7 lg:grid-cols-12">
+          {/* Featured Project #1 (Full-width horizontal split) */}
+          <Reveal className="lg:col-span-12">
+            <article className="card-soft card-soft-hover group overflow-hidden rounded-[1.75rem]">
+              <div className="grid lg:grid-cols-12">
+                <div className="relative min-h-[260px] overflow-hidden bg-[#EAF1FF] dark:bg-[#13244A] sm:min-h-[340px] lg:col-span-7">
+                  <Image
+                    src={featuredProject.cover}
+                    alt={`${featuredProject.name} cover`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#142B59]/85 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+                    <Images size={13} />
+                    <span>{featuredProject.gallery.length} Screens</span>
+                  </div>
                 </div>
-              </div>
 
-              <div className="p-6">
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-zinc-700 bg-zinc-950/70 px-3 py-2 text-sm text-zinc-300"
-                    >
-                      {tech}
+                <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+                  <div>
+                    <span className="inline-block rounded-full bg-[#EEF4FF] px-3 py-1 text-xs font-semibold text-[#285BC7] dark:bg-[#162A52] dark:text-[#82B1FF]">
+                      Featured Project
                     </span>
-                  ))}
-                </div>
+                    <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-[#142B59] dark:text-[#F1F5FF] sm:text-[1.75rem]">
+                      {featuredProject.name}
+                    </h3>
+                    <p className="mt-3 text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF]">
+                      {featuredProject.description}
+                    </p>
 
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <button
-                    type="button"
-                    onClick={() => openProjectGallery(index)}
-                    className="inline-flex items-center justify-center rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-400"
-                  >
-                    View Project
-                  </button>
-                  <a
-                    href="#"
-                    className="inline-flex items-center justify-center rounded-full border border-zinc-700 px-5 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-900"
-                  >
-                    GitHub
-                  </a>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {featuredProject.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-[#DCE6F9] bg-[#F4F8FF] px-3 py-1.5 text-xs font-semibold text-[#142B59] dark:border-[#243B6B] dark:bg-[#162A52] dark:text-[#C7DCFF]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => openProjectGallery(0)}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#142B59] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#285BC7] dark:bg-[#285BC7] dark:hover:bg-[#386EE0]"
+                    >
+                      <span>View Project</span>
+                      <ArrowRight size={15} />
+                    </button>
+                    <a
+                      href={featuredProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4E0F4] bg-white px-5 py-2.5 text-sm font-semibold text-[#142B59] transition-all duration-200 hover:border-[#285BC7]/50 hover:bg-[#EEF4FF] dark:border-[#243B6B] dark:bg-[#162A52]/60 dark:text-[#F1F5FF] dark:hover:border-[#5B92FF] dark:hover:bg-[#162A52]"
+                    >
+                      <GitHubIcon className="h-4 w-4" />
+                      <span>GitHub</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </article>
-          ))}
+          </Reveal>
+
+          {/* Secondary Projects (#2 and #3) */}
+          {secondaryProjects.map((project, idx) => {
+            const actualIndex = idx + 1;
+            return (
+              <Reveal
+                key={project.name}
+                delay={idx * 0.08}
+                className="lg:col-span-6"
+              >
+                <article className="card-soft card-soft-hover group flex h-full flex-col overflow-hidden rounded-[1.75rem]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAF1FF] dark:bg-[#13244A]">
+                    <Image
+                      src={project.cover}
+                      alt={`${project.name} cover`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#142B59]/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+                      <Images size={13} />
+                      <span>
+                        {project.gallery.length}{" "}
+                        {project.gallery.length > 1 ? "Screens" : "Screen"}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                    <div>
+                      <h3 className="text-xl font-bold tracking-tight text-[#142B59] dark:text-[#F1F5FF] sm:text-2xl">
+                        {project.name}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#64718A] dark:text-[#9FB0CF] sm:text-base">
+                        {project.description}
+                      </p>
+
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {project.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-[#DCE6F9] bg-[#F4F8FF] px-3 py-1 text-xs font-semibold text-[#142B59] dark:border-[#243B6B] dark:bg-[#162A52] dark:text-[#C7DCFF]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#EEF2FA] pt-5 dark:border-[#1E335C]">
+                      <button
+                        type="button"
+                        onClick={() => openProjectGallery(actualIndex)}
+                        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#285BC7] transition-colors hover:text-[#142B59] dark:text-[#7AA8FF] dark:hover:text-white"
+                      >
+                        <span>View Project</span>
+                        <ArrowRight
+                          size={15}
+                          className="transition-transform duration-200 group-hover:translate-x-0.5"
+                        />
+                      </button>
+
+                      <span
+                        className="text-[#DCE6F9] dark:text-[#243B6B]"
+                        aria-hidden="true"
+                      >
+                        |
+                      </span>
+
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#64718A] transition-colors hover:text-[#142B59] dark:text-[#9FB0CF] dark:hover:text-white"
+                      >
+                        <GitHubIcon className="h-4 w-4" />
+                        <span>GitHub</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
 
-      {activeProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 py-6 sm:px-6">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-gallery-title"
-            className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 shadow-2xl shadow-black/60"
+      {/* Interactive Project Gallery Modal */}
+      <AnimatePresence>
+        {activeProject && (
+          <motion.div
+            key="project-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) closeGallery();
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#081124]/80 p-4 backdrop-blur-xs sm:p-6"
           >
-            <div className="flex items-start justify-between border-b border-zinc-800 px-6 py-5">
-              <div>
-                <p className="text-sm uppercase tracking-[0.28em] text-sky-400">Project Gallery</p>
-                <h3 id="project-gallery-title" className="mt-2 text-2xl font-semibold text-white">
-                  {activeProject.name}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={closeGallery}
-                aria-label="Close project gallery"
-                className="rounded-full border border-zinc-700 bg-zinc-900/90 px-4 py-2 text-sm text-zinc-200 transition hover:bg-zinc-800"
-              >
-                Close
-              </button>
-            </div>
-
-            <div className="grid gap-6 px-6 py-6 lg:grid-cols-[2fr_1fr] lg:px-8 lg:py-8">
-              <div className="space-y-4">
-                <div className="relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950">
-                  <div className="relative aspect-[16/10] w-full flex items-center justify-center">
-                    <Image
-                      src={activeProject.gallery[activeScreenshotIndex].src}
-                      alt={`${activeProject.name} ${activeProject.gallery[activeScreenshotIndex].label}`}
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                </div>
-
-                <div className="rounded-3xl border border-zinc-800 bg-zinc-950/90 p-5 text-sm text-zinc-300">
-                  <p className="font-medium text-white">{activeProject.gallery[activeScreenshotIndex].label}</p>
-                  <p className="mt-2 text-zinc-400">
-                    Lihat detail tampilan {activeProject.name.toLowerCase()} di layar utama.
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-gallery-title"
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0, scale: 0.96, y: 12 }
+              }
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, y: 12 }
+              }
+              transition={{ duration: 0.2 }}
+              className="relative max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-[1.75rem] border border-[#E2E9F5] bg-white shadow-2xl dark:border-[#243B6B] dark:bg-[#0D1A35]"
+            >
+              <div className="sticky top-0 z-10 flex items-start justify-between border-b border-[#E2E9F5] bg-white/95 px-6 py-4 backdrop-blur-sm dark:border-[#1E335C] dark:bg-[#0D1A35]/95">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#285BC7] dark:text-[#7AA8FF]">
+                    Project Gallery
                   </p>
+                  <h3
+                    id="project-gallery-title"
+                    className="mt-1 text-xl font-extrabold text-[#142B59] dark:text-[#F1F5FF] sm:text-2xl"
+                  >
+                    {activeProject.name}
+                  </h3>
                 </div>
+                <button
+                  type="button"
+                  onClick={closeGallery}
+                  aria-label="Close project gallery"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E9F5] bg-[#F8FAFF] text-[#142B59] transition hover:border-[#BFD2F5] hover:bg-[#EEF4FF] dark:border-[#243B6B] dark:bg-[#162A52] dark:text-[#F1F5FF] dark:hover:border-[#5B92FF] dark:hover:bg-[#1E386B]"
+                >
+                  <X size={18} />
+                </button>
               </div>
 
-              <div className="space-y-6">
-                <div className="rounded-3xl border border-zinc-800 bg-zinc-950/90 p-5">
-                  <p className="text-sm font-semibold uppercase tracking-[0.28em] text-sky-400">
-                    Screenshots
-                  </p>
-                  <div className="mt-4 flex gap-3 overflow-x-auto pb-1">
-                    {activeProject.gallery.map((item, itemIndex) => {
-                      const isActive = itemIndex === activeScreenshotIndex;
-                      return (
+              <div className="grid gap-6 p-6 lg:grid-cols-[1.8fr_1fr] lg:p-8">
+                <div className="space-y-4">
+                  <div className="relative overflow-hidden rounded-2xl border border-[#E2E9F5] bg-[#F4F7FE] dark:border-[#1E335C] dark:bg-[#081124]">
+                    <div className="relative aspect-[16/10] w-full">
+                      <Image
+                        src={activeProject.gallery[activeScreenshotIndex].src}
+                        alt={`${activeProject.name} ${activeProject.gallery[activeScreenshotIndex].label}`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 60vw"
+                        className="object-contain p-2"
+                      />
+                    </div>
+
+                    {activeProject.gallery.length > 1 && (
+                      <>
                         <button
-                          key={item.label}
                           type="button"
-                          onClick={() => setActiveScreenshotIndex(itemIndex)}
-                          aria-label={`Tampilkan ${item.label} screenshot`}
-                          className={`shrink-0 rounded-3xl border px-3 py-2 transition focus:outline-none focus:ring-2 focus:ring-sky-400 ${
-                            isActive
-                              ? "border-sky-400 bg-sky-500/10"
-                              : "border-zinc-800 bg-zinc-950 hover:border-zinc-600"
-                          }`}
+                          onClick={showPrevScreenshot}
+                          aria-label="Previous screenshot"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-[#E2E9F5] bg-white/95 p-2 text-[#142B59] shadow-md transition hover:bg-[#142B59] hover:text-white dark:border-[#243B6B] dark:bg-[#101F3F]/95 dark:text-[#F1F5FF] dark:hover:bg-[#285BC7]"
                         >
-                          <div className="relative h-24 w-32 overflow-hidden rounded-2xl">
-                            <Image
-                              src={item.src}
-                              alt={item.label}
-                              fill
-                              className="object-cover"
-                            />
-                          </div>
-                          <p className="mt-2 text-sm text-zinc-300">{item.label}</p>
+                          <ChevronLeft size={18} />
                         </button>
-                      );
-                    })}
+                        <button
+                          type="button"
+                          onClick={showNextScreenshot}
+                          aria-label="Next screenshot"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-[#E2E9F5] bg-white/95 p-2 text-[#142B59] shadow-md transition hover:bg-[#142B59] hover:text-white dark:border-[#243B6B] dark:bg-[#101F3F]/95 dark:text-[#F1F5FF] dark:hover:bg-[#285BC7]"
+                        >
+                          <ChevronRight size={18} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  <div className="rounded-2xl border border-[#E2E9F5] bg-[#F8FAFF] p-4 dark:border-[#1E335C] dark:bg-[#101F3F]">
+                    <p className="text-sm font-bold text-[#142B59] dark:text-[#F1F5FF]">
+                      {activeProject.gallery[activeScreenshotIndex].label}
+                    </p>
+                    <p className="mt-1 text-sm text-[#64718A] dark:text-[#9FB0CF]">
+                      Lihat detail tampilan {activeProject.name.toLowerCase()}{" "}
+                      di layar utama.
+                    </p>
                   </div>
                 </div>
 
-                <div className="rounded-3xl border border-zinc-800 bg-zinc-950/90 p-5 text-sm text-zinc-300">
-                  <p className="font-medium text-white">Technologies used</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {activeProject.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-300"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                <div className="space-y-5">
+                  <div className="rounded-2xl border border-[#E2E9F5] bg-[#F8FAFF] p-5 dark:border-[#1E335C] dark:bg-[#101F3F]">
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#285BC7] dark:text-[#7AA8FF]">
+                      Screenshots ({activeScreenshotIndex + 1}/
+                      {activeProject.gallery.length})
+                    </p>
+                    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
+                      {activeProject.gallery.map((item, itemIndex) => {
+                        const isActive = itemIndex === activeScreenshotIndex;
+                        return (
+                          <button
+                            key={item.label}
+                            type="button"
+                            onClick={() => setActiveScreenshotIndex(itemIndex)}
+                            aria-label={`Tampilkan ${item.label} screenshot`}
+                            className={`overflow-hidden rounded-xl border p-1.5 text-left transition focus:outline-none focus:ring-2 focus:ring-[#285BC7] ${
+                              isActive
+                                ? "border-[#285BC7] bg-[#EEF4FF] shadow-xs dark:border-[#5B92FF] dark:bg-[#1A3263]"
+                                : "border-[#E2E9F5] bg-white hover:border-[#BFD2F5] dark:border-[#1E335C] dark:bg-[#0C1832] dark:hover:border-[#3A64B8]"
+                            }`}
+                          >
+                            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#F4F7FE] dark:bg-[#081124]">
+                              <Image
+                                src={item.src}
+                                alt={item.label}
+                                fill
+                                sizes="160px"
+                                className="object-cover"
+                              />
+                            </div>
+                            <p
+                              className={`mt-1.5 truncate px-1 text-xs font-semibold ${
+                                isActive
+                                  ? "text-[#285BC7] dark:text-[#8FB7FF]"
+                                  : "text-[#64718A] dark:text-[#9FB0CF]"
+                              }`}
+                            >
+                              {item.label}
+                            </p>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl border border-[#E2E9F5] bg-[#F8FAFF] p-5 dark:border-[#1E335C] dark:bg-[#101F3F]">
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#285BC7] dark:text-[#7AA8FF]">
+                      Technologies used
+                    </p>
+                    <div className="mt-3.5 flex flex-wrap gap-2">
+                      {activeProject.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-[#DCE6F9] bg-white px-3 py-1 text-xs font-semibold text-[#142B59] dark:border-[#243B6B] dark:bg-[#162A52] dark:text-[#C7DCFF]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

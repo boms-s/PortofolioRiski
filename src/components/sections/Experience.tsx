@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { CalendarRange, BriefcaseBusiness } from "lucide-react";
+import { BriefcaseBusiness, CalendarRange } from "lucide-react";
+import { Reveal, SectionBadge } from "../ui/MotionPrimitives";
 
 type ExperienceItem = {
   badge: string;
@@ -16,9 +16,10 @@ type ExperienceItem = {
 
 const experiences: ExperienceItem[] = [
   {
-    badge: "🏛️ Organisasi Mahasiswa",
+    badge: "Organisasi Mahasiswa",
     position: "Divisi Pengawasan",
-    organization: "Dewan Perwakilan Mahasiswa Fakultas Ilmu Komputer (DPM Fasilkom)",
+    organization:
+      "Dewan Perwakilan Mahasiswa Fakultas Ilmu Komputer (DPM Fasilkom)",
     period: "2025 – Sekarang",
     description:
       "Bertanggung jawab melakukan pengawasan terhadap pelaksanaan program kerja organisasi serta memastikan kegiatan berjalan sesuai aturan yang berlaku. Berkolaborasi dengan berbagai divisi untuk mendukung transparansi, evaluasi, dan tata kelola organisasi yang baik.",
@@ -26,7 +27,7 @@ const experiences: ExperienceItem[] = [
     imageAlt: "Dewan Perwakilan Mahasiswa Fakultas Ilmu Komputer",
   },
   {
-    badge: "👥 Organisasi Mahasiswa",
+    badge: "Organisasi Mahasiswa",
     position: "Divisi Pengembangan Sumber Daya Manusia (PSDM)",
     organization: "Himpunan Mahasiswa Teknik Informatika (HiMTI)",
     period: "2024 – 2025",
@@ -39,73 +40,103 @@ const experiences: ExperienceItem[] = [
 
 export default function Experience() {
   return (
-    <motion.section
+    <section
       id="experience"
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
-      className="bg-zinc-950 px-4 py-24 sm:px-6 lg:px-8"
+      className="relative overflow-hidden bg-white px-4 py-20 transition-colors duration-200 dark:bg-[#0C1832] sm:px-6 lg:px-8 lg:py-28"
     >
-      <div className="mx-auto max-w-[1400px]">
-        <div className="max-w-3xl">
-          <p className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-sky-400">
-             EXPERIENCE
-          </p>
-          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            My Experience
-          </h2>
-        </div>
+      {/* Subtle decorative curve accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-28 right-0 h-80 w-80 rounded-full bg-[#DCE8FF]/40 blur-3xl dark:bg-[#285BC7]/15"
+      />
 
-        <div className="mt-10 space-y-6">
-          {experiences.map((item, index) => (
-            <motion.article
-              key={item.organization}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7, delay: index * 0.08, ease: "easeOut" }}
-              whileHover={{ y: -6 }}
-              className="group rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 shadow-sm shadow-black/20 transition-all duration-300 hover:border-sky-500 hover:shadow-xl hover:shadow-sky-950/30 sm:p-7"
-            >
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-zinc-700 bg-zinc-950/80 p-2 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:border-sky-500/60">
-                    <Image
-                      src={item.image}
-                      alt={item.imageAlt}
-                      width={64}
-                      height={64}
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
+      <div className="relative mx-auto max-w-7xl">
+        <div className="grid items-start gap-12 lg:grid-cols-12">
+          {/* Left editorial intro */}
+          <Reveal className="lg:col-span-4 lg:sticky lg:top-28">
+            <SectionBadge>Experience</SectionBadge>
+            <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#17233F] dark:text-[#F1F5FF] sm:text-4xl">
+              My{" "}
+              <span className="text-[#285BC7] dark:text-[#6CA2FF]">
+                Experience
+              </span>
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF]">
+              Perjalanan keterlibatan organisasi dan kolaborasi tim selama masa
+              perkuliahan di lingkungan Fakultas Ilmu Komputer.
+            </p>
+          </Reveal>
 
-                  <div className="min-w-0">
-                    <h3 className="text-xl font-semibold text-white sm:text-2xl">
-                      {item.position}
-                    </h3>
-                    <p className="mt-2 text-base text-zinc-300">{item.organization}</p>
-                  </div>
-                </div>
+          {/* Right clean vertical timeline */}
+          <div className="lg:col-span-8">
+            <div className="relative pl-8 sm:pl-10">
+              {/* Vertical blue timeline rail */}
+              <div
+                aria-hidden="true"
+                className="absolute bottom-4 left-[11px] top-3 w-0.5 bg-gradient-to-b from-[#285BC7] via-[#7AA5F8] to-[#DCE7FA] dark:from-[#5B92FF] dark:via-[#3B6AC9] dark:to-[#1E335C]"
+              />
 
-                <div className="flex items-center justify-start sm:justify-end">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-sky-500/20 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-300">
-                    <BriefcaseBusiness size={14} />
-                    {item.badge}
-                  </span>
-                </div>
+              <div className="space-y-8">
+                {experiences.map((item, index) => (
+                  <Reveal key={item.organization} delay={index * 0.1}>
+                    <div className="relative">
+                      {/* Clean circular timeline node */}
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-8 top-6 flex h-6 w-6 items-center justify-center rounded-full bg-[#EEF4FF] ring-4 ring-white dark:bg-[#182E5C] dark:ring-[#0C1832] sm:-left-10"
+                      >
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#285BC7] dark:bg-[#5B92FF]" />
+                      </span>
+
+                      <article className="card-soft card-soft-hover rounded-[1.5rem] p-6 sm:p-7">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF4FF] px-3.5 py-1 text-xs font-bold text-[#285BC7] dark:bg-[#162A52] dark:text-[#82B1FF]">
+                            <CalendarRange size={13} />
+                            {item.period}
+                          </span>
+
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E9F5] bg-[#F8FAFF] px-3 py-1 text-xs font-semibold text-[#142B59] dark:border-[#243B6B] dark:bg-[#162A52]/70 dark:text-[#C7DCFF]">
+                            <BriefcaseBusiness
+                              size={13}
+                              className="text-[#285BC7] dark:text-[#6CA2FF]"
+                            />
+                            {item.badge}
+                          </span>
+                        </div>
+
+                        <div className="mt-5 flex items-start gap-4">
+                          <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#E2E9F5] bg-[#F8FAFF] p-1.5 dark:border-[#243B6B] dark:bg-white/95">
+                            <Image
+                              src={item.image}
+                              alt={item.imageAlt}
+                              width={56}
+                              height={56}
+                              className="h-full w-full rounded-xl object-contain"
+                            />
+                          </div>
+
+                          <div className="min-w-0">
+                            <h3 className="text-lg font-bold text-[#142B59] dark:text-[#F1F5FF] sm:text-xl">
+                              {item.position}
+                            </h3>
+                            <p className="mt-1 text-sm font-medium text-[#285BC7] dark:text-[#7AA8FF] sm:text-base">
+                              {item.organization}
+                            </p>
+                          </div>
+                        </div>
+
+                        <p className="mt-5 text-sm leading-relaxed text-[#64718A] dark:text-[#9FB0CF] sm:text-base">
+                          {item.description}
+                        </p>
+                      </article>
+                    </div>
+                  </Reveal>
+                ))}
               </div>
-
-              <div className="mt-5 flex items-center gap-2 text-sm text-zinc-300">
-                <CalendarRange size={14} className="text-sky-400" />
-                <span>{item.period}</span>
-              </div>
-
-              <p className="mt-5 text-base leading-8 text-zinc-400">{item.description}</p>
-            </motion.article>
-          ))}
+            </div>
+          </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
