@@ -1,7 +1,7 @@
 export default function About() {
   const highlights = [
     {
-      title: "Frontend Development",
+      title: "backend Development",
       description: "Membangun antarmuka web yang responsif dan modern.",
     },
     {
