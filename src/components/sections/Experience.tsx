@@ -20,7 +20,7 @@ const experiences: ExperienceItem[] = [
     position: "Oversight Division",
     organization:
       "Student Representative Council, Faculty of Computer Science (DPM Fasilkom)",
-    period: "2025 – Present",
+    period: "2025 – 2026",
     description:
       "Responsible for overseeing the execution of organizational work programs and ensuring activities follow established guidelines. Collaborated across divisions to support transparency, evaluation, and sound organizational governance.",
     image: "/assets/experience/dpm.jpg",

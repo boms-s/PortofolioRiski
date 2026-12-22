@@ -144,8 +144,8 @@ export default function Hero() {
             </a>
 
             <a
-              href="/cv/CV_Muhamad_Riski_Purwanto.pdf"
-              download="CV_Muhamad_Riski_Purwanto.pdf"
+              href="/cv/CV%20Muhamad%20Riski%20Purwanto.pdf"
+              download="CV Muhamad Riski Purwanto.pdf"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4E0F4] bg-white px-6 py-3.5 text-sm font-semibold text-[#142B59] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#285BC7]/50 hover:bg-[#EEF4FF] focus:outline-none focus:ring-2 focus:ring-[#285BC7]/30 focus:ring-offset-2 dark:border-[#243B6B] dark:bg-[#101F3F] dark:text-[#F1F5FF] dark:hover:border-[#5B92FF] dark:hover:bg-[#162A52] dark:focus:ring-offset-[#081124]"
             >
               <Download

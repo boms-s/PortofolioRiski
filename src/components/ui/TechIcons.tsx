@@ -1,24 +1,5 @@
 import type { SVGProps } from "react";
 
-export function BrandLogoMark(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 36 36"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
-    >
-      <rect width="36" height="36" rx="10" fill="#142B59" />
-      <path
-        d="M11 9.5H19.8C23.3 9.5 25.6 11.6 25.6 14.8C25.6 17.2 24.1 19 21.8 19.7L26.2 26.5H21.2L17.4 20.3H15.2V26.5H11V9.5ZM15.2 13.1V16.8H19.2C20.6 16.8 21.4 16 21.4 14.95C21.4 13.85 20.6 13.1 19.2 13.1H15.2Z"
-        fill="white"
-      />
-      <circle cx="25.5" cy="10.5" r="2.2" fill="#4E86F7" />
-    </svg>
-  );
-}
-
 export function GitHubIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
