@@ -24,10 +24,23 @@ type Project = {
   technologies: string[];
   cover: string;
   gallery: GalleryItem[];
-  githubUrl: string;
+  githubUrl?: string;
 };
 
 const projects: Project[] = [
+  {
+    name: "Personnel Archive System",
+    description:
+      "A web-based personnel archive system built during my internship at the Directorate General of Capture Fisheries (KKP) to help store and retrieve employee documents digitally.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    cover: "/projects/arsip-kepegawaian/arsip.jpg",
+    gallery: [
+      {
+        label: "Personnel Archive Interface",
+        src: "/projects/arsip-kepegawaian/arsip.jpg",
+      },
+    ],
+  },
   {
     name: "Kantin Pintar",
     description:
@@ -128,9 +141,6 @@ export default function Projects() {
     );
   };
 
-  const featuredProject = projects[0];
-  const secondaryProjects = projects.slice(1);
-
   return (
     <section
       id="projects"
@@ -146,48 +156,47 @@ export default function Projects() {
             </span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF] sm:text-lg">
-            Here are three featured projects that reflect my experience building
+            Here are four featured projects that reflect my experience building
             functional, user-friendly web solutions.
           </p>
         </Reveal>
 
-        {/* Varied Bento Grid: Featured wide horizontal card + 2 vertical cards */}
-        <div className="mt-12 grid gap-7 lg:grid-cols-12">
-          {/* Featured Project #1 (Full-width horizontal split) */}
-          <Reveal className="lg:col-span-12">
-            <article className="card-soft card-soft-hover group overflow-hidden rounded-[1.75rem]">
-              <div className="grid lg:grid-cols-12">
-                <div className="relative min-h-[260px] overflow-hidden bg-[#EAF1FF] dark:bg-[#13244A] sm:min-h-[340px] lg:col-span-7">
+        {/* Clean symmetrical 2-column grid (left & right, in order) */}
+        <div className="mt-12 grid gap-7 md:grid-cols-2">
+          {projects.map((project, index) => (
+            <Reveal key={project.name} delay={(index % 2) * 0.08}>
+              <article className="card-soft card-soft-hover group flex h-full flex-col overflow-hidden rounded-[1.75rem]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAF1FF] dark:bg-[#13244A]">
                   <Image
-                    src={featuredProject.cover}
-                    alt={`${featuredProject.name} cover`}
+                    src={project.cover}
+                    alt={`${project.name} cover`}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#142B59]/85 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+                  <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#142B59]/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
                     <Images size={13} />
-                    <span>{featuredProject.gallery.length} Screens</span>
+                    <span>
+                      {project.gallery.length}{" "}
+                      {project.gallery.length > 1 ? "Screens" : "Screen"}
+                    </span>
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+                <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                   <div>
-                    <span className="inline-block rounded-full bg-[#EEF4FF] px-3 py-1 text-xs font-semibold text-[#285BC7] dark:bg-[#162A52] dark:text-[#82B1FF]">
-                      Featured Project
-                    </span>
-                    <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-[#142B59] dark:text-[#F1F5FF] sm:text-[1.75rem]">
-                      {featuredProject.name}
+                    <h3 className="text-xl font-bold tracking-tight text-[#142B59] dark:text-[#F1F5FF] sm:text-2xl">
+                      {project.name}
                     </h3>
-                    <p className="mt-3 text-base leading-relaxed text-[#64718A] dark:text-[#9FB0CF]">
-                      {featuredProject.description}
+                    <p className="mt-3 text-sm leading-relaxed text-[#64718A] dark:text-[#9FB0CF] sm:text-base">
+                      {project.description}
                     </p>
 
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {featuredProject.technologies.map((tech) => (
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full border border-[#DCE6F9] bg-[#F4F8FF] px-3 py-1.5 text-xs font-semibold text-[#142B59] dark:border-[#243B6B] dark:bg-[#162A52] dark:text-[#C7DCFF]"
+                          className="rounded-full border border-[#DCE6F9] bg-[#F4F8FF] px-3 py-1 text-xs font-semibold text-[#142B59] dark:border-[#243B6B] dark:bg-[#162A52] dark:text-[#C7DCFF]"
                         >
                           {tech}
                         </span>
@@ -195,113 +204,44 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#EEF2FA] pt-5 dark:border-[#1E335C]">
                     <button
                       type="button"
-                      onClick={() => openProjectGallery(0)}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#142B59] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#285BC7] dark:bg-[#285BC7] dark:hover:bg-[#386EE0]"
+                      onClick={() => openProjectGallery(index)}
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-[#285BC7] transition-colors hover:text-[#142B59] dark:text-[#7AA8FF] dark:hover:text-white"
                     >
                       <span>View Project</span>
-                      <ArrowRight size={15} />
+                      <ArrowRight
+                        size={15}
+                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                      />
                     </button>
-                    <a
-                      href={featuredProject.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4E0F4] bg-white px-5 py-2.5 text-sm font-semibold text-[#142B59] transition-all duration-200 hover:border-[#285BC7]/50 hover:bg-[#EEF4FF] dark:border-[#243B6B] dark:bg-[#162A52]/60 dark:text-[#F1F5FF] dark:hover:border-[#5B92FF] dark:hover:bg-[#162A52]"
-                    >
-                      <GitHubIcon className="h-4 w-4" />
-                      <span>GitHub</span>
-                    </a>
+
+                    {project.githubUrl && (
+                      <>
+                        <span
+                          className="text-[#DCE6F9] dark:text-[#243B6B]"
+                          aria-hidden="true"
+                        >
+                          |
+                        </span>
+
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#64718A] transition-colors hover:text-[#142B59] dark:text-[#9FB0CF] dark:hover:text-white"
+                        >
+                          <GitHubIcon className="h-4 w-4" />
+                          <span>GitHub</span>
+                        </a>
+                      </>
+                    )}
                   </div>
                 </div>
-              </div>
-            </article>
-          </Reveal>
-
-          {/* Secondary Projects (#2 and #3) */}
-          {secondaryProjects.map((project, idx) => {
-            const actualIndex = idx + 1;
-            return (
-              <Reveal
-                key={project.name}
-                delay={idx * 0.08}
-                className="lg:col-span-6"
-              >
-                <article className="card-soft card-soft-hover group flex h-full flex-col overflow-hidden rounded-[1.75rem]">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAF1FF] dark:bg-[#13244A]">
-                    <Image
-                      src={project.cover}
-                      alt={`${project.name} cover`}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                    <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#142B59]/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
-                      <Images size={13} />
-                      <span>
-                        {project.gallery.length}{" "}
-                        {project.gallery.length > 1 ? "Screens" : "Screen"}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                    <div>
-                      <h3 className="text-xl font-bold tracking-tight text-[#142B59] dark:text-[#F1F5FF] sm:text-2xl">
-                        {project.name}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#64718A] dark:text-[#9FB0CF] sm:text-base">
-                        {project.description}
-                      </p>
-
-                      <div className="mt-5 flex flex-wrap gap-2">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-full border border-[#DCE6F9] bg-[#F4F8FF] px-3 py-1 text-xs font-semibold text-[#142B59] dark:border-[#243B6B] dark:bg-[#162A52] dark:text-[#C7DCFF]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#EEF2FA] pt-5 dark:border-[#1E335C]">
-                      <button
-                        type="button"
-                        onClick={() => openProjectGallery(actualIndex)}
-                        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#285BC7] transition-colors hover:text-[#142B59] dark:text-[#7AA8FF] dark:hover:text-white"
-                      >
-                        <span>View Project</span>
-                        <ArrowRight
-                          size={15}
-                          className="transition-transform duration-200 group-hover:translate-x-0.5"
-                        />
-                      </button>
-
-                      <span
-                        className="text-[#DCE6F9] dark:text-[#243B6B]"
-                        aria-hidden="true"
-                      >
-                        |
-                      </span>
-
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#64718A] transition-colors hover:text-[#142B59] dark:text-[#9FB0CF] dark:hover:text-white"
-                      >
-                        <GitHubIcon className="h-4 w-4" />
-                        <span>GitHub</span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
 
