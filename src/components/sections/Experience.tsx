@@ -16,6 +16,16 @@ type ExperienceItem = {
 
 const experiences: ExperienceItem[] = [
   {
+    badge: "Internship",
+    position: "Data Entry & Web Developer Intern",
+    organization: "Ministry of Marine Affairs and Fisheries (KKP)",
+    period: "Sep 2026 – Dec 2026",
+    description:
+      "Handled employee data entry and developed a web-based personnel archive system to help store and retrieve employee documents digitally.",
+    image: "/assets/experience/logo-kkp.jpg",
+    imageAlt: "Ministry of Marine Affairs and Fisheries logo",
+  },
+  {
     badge: "Student Organization",
     position: "Oversight Division",
     organization:

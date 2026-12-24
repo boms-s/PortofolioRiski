@@ -20,7 +20,6 @@ const skills: Skill[] = [
   { name: "Next.js", category: "Frontend" },
   { name: "Tailwind CSS", category: "Frontend" },
   { name: "MySQL", category: "Database" },
-  { name: "Git", category: "Tools" },
   { name: "GitHub", category: "Tools" },
   { name: "VS Code", category: "Tools" },
   { name: "Figma", category: "Tools" },
